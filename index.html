@@ -1085,13 +1085,11 @@
   });
 
   function spawnHeartBurst(originX, originY) {
-    const palette = ['#F28585', '#F7A69E', '#F59B82', '#EE6F7B', '#F9B8A8'];
+    const palette = ['#F28585', '#F7A69E', '#F59B82'];
     const presets = [
-      { dx1: 6,  dy1: -10, dx2: 18, dy2: -38, rot: -12, rot2: 10, sz: 19 },
-      { dx1: 16, dy1: -6,  dx2: 38, dy2: -28, rot: 14,  rot2: 28, sz: 15 },
-      { dx1: -2, dy1: -14, dx2: -8, dy2: -44, rot: -20, rot2: -6, sz: 14 },
-      { dx1: 20, dy1: 2,   dx2: 44, dy2: -10, rot: 18,  rot2: 34, sz: 13 },
-      { dx1: 10, dy1: -16, dx2: 26, dy2: -50, rot: 4,   rot2: 20, sz: 16 },
+      { dx1: 6,  dy1: -10, dx2: 18, dy2: -38, rot: -10, rot2: 8,  sz: 19 },
+      { dx1: 16, dy1: -5,  dx2: 36, dy2: -24, rot: 14,  rot2: 26, sz: 15 },
+      { dx1: -2, dy1: -14, dx2: -6, dy2: -42, rot: -18, rot2: -4, sz: 14 },
     ];
     presets.forEach((p, idx) => {
       const el = document.createElement('div');
