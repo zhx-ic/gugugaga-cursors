@@ -581,7 +581,7 @@
     position: absolute;
     transform: translate(-50%, -50%);
     color: var(--mw-accent);
-    font-size: 13px;
+    font-size: 10px;
     font-weight: 900;
     pointer-events: none;
   }
@@ -1088,18 +1088,18 @@
     // Scale both heart sizes and diagonal spacing proportionally with liveCursorSize
     const s = liveCursorSize / 64;
     const palette = ['#F28585', '#F7A69E', '#F59B82'];
-    // Arranged strictly along an upper-right diagonal (↗) with guaranteed non-overlapping gaps
+    // Compact delicate hearts arranged strictly along an upper-right diagonal (↗), never overlapping
     const presets = [
-      { dx0: 0,  dy0: 0,   dx1: 4,  dy1: -4,  dx2: 10, dy2: -10, rot: 14, rot2: 18, sz: 17 },
-      { dx0: 15, dy0: -15, dx1: 21, dy1: -21, dx2: 28, dy2: -28, rot: 18, rot2: 22, sz: 14 },
-      { dx0: 28, dy0: -28, dx1: 35, dy1: -35, dx2: 43, dy2: -43, rot: 22, rot2: 26, sz: 11 },
+      { dx0: 0,    dy0: 0,     dx1: 2.5,  dy1: -2.5,  dx2: 6,    dy2: -6,    rot: 14, rot2: 18, sz: 10.5 },
+      { dx0: 9.5,  dy0: -9.5,  dx1: 13,   dy1: -13,   dx2: 17.5, dy2: -17.5, rot: 18, rot2: 22, sz: 8.5  },
+      { dx0: 17.5, dy0: -17.5, dx1: 21.5, dy1: -21.5, dx2: 26.5, dy2: -26.5, rot: 22, rot2: 26, sz: 7.0  },
     ];
     presets.forEach((p, idx) => {
       const el = document.createElement('div');
       el.className = 'pop-heart';
       el.style.left = `${originX}px`;
       el.style.top = `${originY}px`;
-      const pxSz = Math.max(7, Math.round(p.sz * s));
+      const pxSz = Math.max(5, Number((p.sz * s).toFixed(1)));
       el.style.width = `${pxSz}px`;
       el.style.height = `${pxSz}px`;
       el.style.setProperty('--dx0', `${(p.dx0 * s).toFixed(1)}px`);
