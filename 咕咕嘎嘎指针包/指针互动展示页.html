@@ -464,13 +464,30 @@
 
   .demo-input {
     width: 100%;
-    padding: 6px 8px;
-    border-radius: 8px;
+    padding: 8px 10px;
+    border-radius: 9px;
     border: 1px solid #D1DDD0;
     font-family: inherit;
-    font-size: 12px;
+    font-size: 12.5px;
+    line-height: 1.55;
     background: #FFFFFF;
     color: #254338;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .demo-input:focus {
+    border-color: var(--mw-pine);
+    box-shadow: 0 0 0 2px rgba(42, 75, 62, 0.14);
+  }
+  .demo-textarea {
+    min-height: 92px;
+    resize: vertical;
+    flex: 1;
+  }
+  .playground-board.dark-board .demo-input {
+    background: #1C2326;
+    border-color: #465760;
+    color: #EEF3EF;
   }
 
   .demo-disabled {
@@ -758,8 +775,9 @@
 
         <div class="zone" data-cursor="normal">
           <span class="zone-label">文本选择 · IBeam</span>
-          <p class="zone-text">移入输入框体验托腮萌娃光标：</p>
-          <input class="demo-input" type="text" value="咕咕嘎嘎指针，桌面好心情~" data-cursor="ibeam" />
+          <p class="zone-text">移入多行输入框体验托腮萌娃光标（支持 Enter 换行）：</p>
+          <textarea class="demo-input demo-textarea" rows="4" data-cursor="ibeam">咕咕嘎嘎指针，桌面好心情~
+按 Enter 键可以直接换行输入多行文字哦！</textarea>
         </div>
 
         <div class="zone" data-cursor="normal">
