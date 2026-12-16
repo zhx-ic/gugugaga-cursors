@@ -621,11 +621,11 @@
     will-change: transform;
   }
 
-  /* Popping hearts burst on crosshair click */
+  /* Popping hearts burst on crosshair click (diagonal non-overlapping, scaled with cursor size) */
   @keyframes heartPop {
-    0%   { transform: translate(-50%, -50%) scale(0.35) rotate(var(--rot, 0deg)); opacity: 0; }
-    20%  { transform: translate(calc(-50% + var(--dx1)), calc(-50% + var(--dy1))) scale(1.18) rotate(var(--rot, 0deg)); opacity: 1; }
-    100% { transform: translate(calc(-50% + var(--dx2)), calc(-50% + var(--dy2))) scale(0.85) rotate(var(--rot2, 16deg)); opacity: 0; }
+    0%   { transform: translate(calc(-50% + var(--dx0)), calc(-50% + var(--dy0))) scale(0.35) rotate(var(--rot, 18deg)); opacity: 0; }
+    24%  { transform: translate(calc(-50% + var(--dx1)), calc(-50% + var(--dy1))) scale(1.12) rotate(var(--rot, 18deg)); opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--dx2)), calc(-50% + var(--dy2))) scale(0.92) rotate(var(--rot2, 24deg)); opacity: 0; }
   }
   .pop-heart {
     position: fixed;
@@ -1085,30 +1085,36 @@
   });
 
   function spawnHeartBurst(originX, originY) {
+    // Scale both heart sizes and diagonal spacing proportionally with liveCursorSize
+    const s = liveCursorSize / 64;
     const palette = ['#F28585', '#F7A69E', '#F59B82'];
+    // Arranged strictly along an upper-right diagonal (↗) with guaranteed non-overlapping gaps
     const presets = [
-      { dx1: 6,  dy1: -10, dx2: 18, dy2: -38, rot: -10, rot2: 8,  sz: 19 },
-      { dx1: 16, dy1: -5,  dx2: 36, dy2: -24, rot: 14,  rot2: 26, sz: 15 },
-      { dx1: -2, dy1: -14, dx2: -6, dy2: -42, rot: -18, rot2: -4, sz: 14 },
+      { dx0: 0,  dy0: 0,   dx1: 4,  dy1: -4,  dx2: 10, dy2: -10, rot: 14, rot2: 18, sz: 17 },
+      { dx0: 15, dy0: -15, dx1: 21, dy1: -21, dx2: 28, dy2: -28, rot: 18, rot2: 22, sz: 14 },
+      { dx0: 28, dy0: -28, dx1: 35, dy1: -35, dx2: 43, dy2: -43, rot: 22, rot2: 26, sz: 11 },
     ];
     presets.forEach((p, idx) => {
       const el = document.createElement('div');
       el.className = 'pop-heart';
       el.style.left = `${originX}px`;
       el.style.top = `${originY}px`;
-      el.style.width = `${p.sz}px`;
-      el.style.height = `${p.sz}px`;
-      el.style.setProperty('--dx1', `${p.dx1}px`);
-      el.style.setProperty('--dy1', `${p.dy1}px`);
-      el.style.setProperty('--dx2', `${p.dx2}px`);
-      el.style.setProperty('--dy2', `${p.dy2}px`);
+      const pxSz = Math.max(7, Math.round(p.sz * s));
+      el.style.width = `${pxSz}px`;
+      el.style.height = `${pxSz}px`;
+      el.style.setProperty('--dx0', `${(p.dx0 * s).toFixed(1)}px`);
+      el.style.setProperty('--dy0', `${(p.dy0 * s).toFixed(1)}px`);
+      el.style.setProperty('--dx1', `${(p.dx1 * s).toFixed(1)}px`);
+      el.style.setProperty('--dy1', `${(p.dy1 * s).toFixed(1)}px`);
+      el.style.setProperty('--dx2', `${(p.dx2 * s).toFixed(1)}px`);
+      el.style.setProperty('--dy2', `${(p.dy2 * s).toFixed(1)}px`);
       el.style.setProperty('--rot', `${p.rot}deg`);
       el.style.setProperty('--rot2', `${p.rot2}deg`);
-      el.style.animationDelay = `${idx * 35}ms`;
+      el.style.animationDelay = `${idx * 55}ms`;
       const fill = palette[idx % palette.length];
       el.innerHTML = `<svg viewBox="-28 -30 56 54" width="100%" height="100%"><path d="M 0 18 C -4 14 -24 2 -24 -11 C -24 -20 -16 -26 -8 -26 C -3 -26 0 -22 0 -18 C 0 -22 3 -26 8 -26 C 16 -26 24 -20 24 -11 C 24 2 4 14 0 18 Z" fill="${fill}" stroke="#4B2B17" stroke-width="5.5" stroke-linejoin="round"/></svg>`;
       document.body.appendChild(el);
-      setTimeout(() => el.remove(), 900);
+      setTimeout(() => el.remove(), 960);
     });
   }
 
